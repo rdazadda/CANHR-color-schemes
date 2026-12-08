@@ -9,6 +9,7 @@
 scale_color_canhr(
   name = ggplot2::waiver(),
   ...,
+  palette = "canhr",
   aesthetics = "colour",
   na.value = "grey50"
 )
@@ -16,6 +17,7 @@ scale_color_canhr(
 scale_colour_canhr(
   name = ggplot2::waiver(),
   ...,
+  palette = "canhr",
   aesthetics = "colour",
   na.value = "grey50"
 )
@@ -23,6 +25,7 @@ scale_colour_canhr(
 scale_fill_canhr(
   name = ggplot2::waiver(),
   ...,
+  palette = "canhr",
   aesthetics = "fill",
   na.value = "grey50"
 )
@@ -34,6 +37,9 @@ variable; use \code{NULL} to remove it.}
 \item{...}{Other arguments passed on to \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}, such
 as \code{labels}, \code{limits} or \code{guide}.}
 
+\item{palette}{The palette to use: \code{"canhr"} (the default) for the CANHR
+palette or \code{"ceal"} for the CANHR CEAL palette.}
+
 \item{aesthetics}{The aesthetics this scale applies to.}
 
 \item{na.value}{The color used for missing values and for any levels beyond
@@ -43,8 +49,8 @@ the end of the palette.}
 A ggplot2 scale.
 }
 \description{
-Discrete color and fill scales that use the CANHR palette, in the order
-given by \code{\link[=canhrcolors]{canhrcolors()}}.
+Discrete color and fill scales that use the CANHR palette or the CANHR CEAL
+palette, in the order given by \code{\link[=canhrcolors]{canhrcolors()}}.
 }
 \details{
 If a plot needs more colors than the palette has, a warning is given and
@@ -60,6 +66,10 @@ ggplot(mpg, aes(displ, hwy, color = drv)) +
 ggplot(mpg, aes(class, fill = class)) +
   geom_bar(show.legend = FALSE) +
   scale_fill_canhr()
+
+ggplot(mpg, aes(drv, fill = drv)) +
+  geom_bar(show.legend = FALSE) +
+  scale_fill_canhr(palette = "ceal")
 }
 \seealso{
 \code{\link[=canhrcolors]{canhrcolors()}}, \code{\link[=theme_canhr]{theme_canhr()}}

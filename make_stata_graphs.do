@@ -1,5 +1,5 @@
 * Creates the example graphs shown in vignettes/stata.Rmd. Run it from the
-* repository root so that Stata finds scheme-canhr.scheme:
+* repository root so that Stata finds the scheme files:
 *
 *     do make_stata_graphs.do
 
@@ -36,3 +36,11 @@ twoway line le_male le_female year, ///
     ytitle("Years") ///
     legend(order(1 "Men" 2 "Women"))
 graph export "vignettes/figures/line.png", width(1200) replace
+
+* Bar chart with the ceal scheme
+set scheme ceal
+sysuse citytemp, clear
+graph bar (mean) tempjan, over(region) asyvars ///
+    title("January temperature by region") ///
+    ytitle("Degrees Fahrenheit")
+graph export "vignettes/figures/bar-ceal.png", width(1200) replace

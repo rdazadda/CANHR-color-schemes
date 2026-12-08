@@ -7,9 +7,10 @@ Authors@R: c(
     person("KyungSook", "Lee", role = "aut")
   )
 Description: The brand colors of the Center for Alaska Native Health
-    Research (CANHR) for R graphics: the colors as hex codes, 'ggplot2'
-    color and fill scales, and a matching 'ggplot2' theme. A companion Stata
-    graph scheme is available from the package's GitHub repository.
+    Research (CANHR) for R graphics, in the CANHR palette and the CANHR CEAL
+    palette: the colors as hex codes, 'ggplot2' color and fill scales, and a
+    matching 'ggplot2' theme. Companion Stata graph schemes are available
+    from the package's GitHub repository.
 License: GPL-3
 URL: https://rdazadda.github.io/CANHR-color-schemes/,
     https://github.com/rdazadda/CANHR-color-schemes

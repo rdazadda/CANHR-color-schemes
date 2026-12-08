@@ -7,7 +7,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-The brand colors of the Center for Alaska Native Health Research (CANHR) for R graphics: the colors as hex codes, 'ggplot2' color and fill scales, and a matching 'ggplot2' theme. A companion Stata graph scheme is available from the package's GitHub repository.
+The brand colors of the Center for Alaska Native Health Research (CANHR) for R graphics, in the CANHR palette and the CANHR CEAL palette: the colors as hex codes, 'ggplot2' color and fill scales, and a matching 'ggplot2' theme. Companion Stata graph schemes are available from the package's GitHub repository.
 }
 \seealso{
 Useful links:

@@ -1,7 +1,7 @@
 #' CANHR color scales for ggplot2
 #'
-#' Discrete color and fill scales that use the CANHR palette, in the order
-#' given by [canhrcolors()].
+#' Discrete color and fill scales that use the CANHR palette or the CANHR CEAL
+#' palette, in the order given by [canhrcolors()].
 #'
 #' If a plot needs more colors than the palette has, a warning is given and
 #' the extra levels are drawn in `na.value`.
@@ -10,6 +10,8 @@
 #'   variable; use `NULL` to remove it.
 #' @param ... Other arguments passed on to [ggplot2::discrete_scale()], such
 #'   as `labels`, `limits` or `guide`.
+#' @param palette The palette to use: `"canhr"` (the default) for the CANHR
+#'   palette or `"ceal"` for the CANHR CEAL palette.
 #' @param aesthetics The aesthetics this scale applies to.
 #' @param na.value The color used for missing values and for any levels beyond
 #'   the end of the palette.
@@ -27,12 +29,16 @@
 #' ggplot(mpg, aes(class, fill = class)) +
 #'   geom_bar(show.legend = FALSE) +
 #'   scale_fill_canhr()
-scale_color_canhr <- function(name = ggplot2::waiver(), ...,
+#'
+#' ggplot(mpg, aes(drv, fill = drv)) +
+#'   geom_bar(show.legend = FALSE) +
+#'   scale_fill_canhr(palette = "ceal")
+scale_color_canhr <- function(name = ggplot2::waiver(), ..., palette = "canhr",
                               aesthetics = "colour", na.value = "grey50") {
   ggplot2::discrete_scale(
     aesthetics,
     name = name,
-    palette = canhr_pal,
+    palette = canhr_pal(palette),
     na.value = na.value,
     ...
   )
@@ -44,26 +50,31 @@ scale_colour_canhr <- scale_color_canhr
 
 #' @rdname scale_color_canhr
 #' @export
-scale_fill_canhr <- function(name = ggplot2::waiver(), ...,
+scale_fill_canhr <- function(name = ggplot2::waiver(), ..., palette = "canhr",
                              aesthetics = "fill", na.value = "grey50") {
   ggplot2::discrete_scale(
     aesthetics,
     name = name,
-    palette = canhr_pal,
+    palette = canhr_pal(palette),
     na.value = na.value,
     ...
   )
 }
 
-canhr_pal <- function(n) {
-  if (n > length(canhr_palette)) {
-    warning(
-      "The CANHR palette has ", length(canhr_palette), " colors but ", n,
-      " are needed; the extra levels use `na.value`.",
-      call. = FALSE
-    )
+canhr_pal <- function(palette = "canhr") {
+  colors <- unname(palette_colors(palette))
+  label <- palette_labels[[tolower(palette)]]
+
+  function(n) {
+    if (n > length(colors)) {
+      warning(
+        "The ", label, " palette has ", length(colors), " colors but ", n,
+        " are needed; the extra levels use `na.value`.",
+        call. = FALSE
+      )
+    }
+    colors[seq_len(min(n, length(colors)))]
   }
-  unname(canhr_palette)[seq_len(min(n, length(canhr_palette)))]
 }
 
 #' CANHR theme for ggplot2

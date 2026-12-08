@@ -6,5 +6,6 @@
 ^make_logo\.R$
 ^make_stata_graphs\.do$
 ^scheme-canhr\.scheme$
+^scheme-ceal\.scheme$
 ^canhr\.pkg$
 ^stata\.toc$

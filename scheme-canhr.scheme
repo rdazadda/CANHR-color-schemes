@@ -1,5 +1,5 @@
-* CANHR graph scheme: the brand colors of the Center for Alaska Native Health
-* Research on top of Stata's s2color scheme.
+* CANHR graph scheme: the CANHR palette, the brand colors of the Center for
+* Alaska Native Health Research, on top of Stata's s2color scheme.
 *
 *   p1   Blue           35  97 146   #236192
 *   p2   Gold          255 205   0   #FFCD00
@@ -13,16 +13,8 @@
 *   p10  Custard       246 223 164   #F6DFA4
 *   p11  Light Blue    196 207 218   #C4CFDA
 *   p12  Light Grey    200 200 200   #C8C8C8
-*   p13  Deep Teal      22  91  99   #165B63
-*   p14  Tundra Green   82 107  70   #526B46
-*   p15  Warm Berry    164  61  82   #A43D52
-*        Warm Ivory    247 244 236   #F7F4EC
-*        Charcoal       38  50  56   #263238
-*        Muted Gold    214 170  81   #D6AA51
 *
-* Stata has fifteen series styles (p1-p15), so colors after the fifteenth are
-* not assigned to series automatically. Use their RGB values directly, for
-* example color("214 170 81").
+* The ceal scheme builds on this one with the CANHR CEAL palette.
 
 #include s2color
 
@@ -43,9 +35,6 @@ color p9    "102 102 93"
 color p10   "246 223 164"
 color p11   "196 207 218"
 color p12   "200 200 200"
-color p13   "22 91 99"
-color p14   "82 107 70"
-color p15   "164 61 82"
 
 * s2color fills areas at 80%, pie slices at 90% and boxes at 50% intensity,
 * which washes the colors out. Use the full colors, and draw box-plot medians

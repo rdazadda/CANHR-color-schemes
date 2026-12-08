@@ -1,0 +1,26 @@
+* CANHR CEAL graph scheme: the CANHR CEAL palette on top of the canhr scheme,
+* which supplies the background, the text and axis colors and the other
+* settings.
+*
+*   p1   Deep Teal      22  91  99   #165B63
+*   p2   Tundra Green   82 107  70   #526B46
+*   p3   Warm Berry    164  61  82   #A43D52
+*   p4   Charcoal       38  50  56   #263238
+*   p5   Muted Gold    214 170  81   #D6AA51
+*   p6   Warm Ivory    247 244 236   #F7F4EC
+*
+* Series after the last of these colors keep the canhr colors.
+
+#include canhr
+
+sequence 1211
+label "ceal"
+
+* Series colors. Lines, markers, bars, boxes, areas and pie slices all take
+* their color from these.
+color p1    "22 91 99"
+color p2    "82 107 70"
+color p3    "164 61 82"
+color p4    "38 50 56"
+color p5    "214 170 81"
+color p6    "247 244 236"

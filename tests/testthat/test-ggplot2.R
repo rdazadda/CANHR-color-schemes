@@ -12,6 +12,20 @@ test_that("scales use the palette in order", {
   expect_identical(scale_colour_canhr, scale_color_canhr)
 })
 
+test_that("scales can use the CANHR CEAL palette", {
+  ceal <- canhrcolors(palette = "ceal")
+
+  expect_equal(
+    layer_colors(3, scale_color_canhr(palette = "ceal"))$colour,
+    ceal[1:3]
+  )
+  expect_equal(
+    layer_colors(3, scale_fill_canhr(palette = "ceal"))$fill,
+    ceal[1:3]
+  )
+  expect_error(scale_color_canhr(palette = "uaf"), "`palette` must be one of")
+})
+
 test_that("the first argument is the legend title", {
   expect_equal(scale_color_canhr("Group")$name, "Group")
   expect_equal(scale_fill_canhr("Group")$name, "Group")
@@ -25,6 +39,12 @@ test_that("scales warn when the palette runs out", {
   )
   expect_equal(ld$colour[n], canhrcolors()[n])
   expect_equal(ld$colour[n + 1], "grey50")
+
+  n <- length(canhrcolors(palette = "ceal"))
+  expect_warning(
+    layer_colors(n + 1, scale_fill_canhr(palette = "ceal")),
+    "CEAL palette"
+  )
 })
 
 test_that("theme_canhr() uses CANHR text colors", {

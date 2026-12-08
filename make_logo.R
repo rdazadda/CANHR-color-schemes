@@ -1,6 +1,5 @@
-# Recreates the logo, the favicons and the README color chart from the palette
-# in R/canhrcolors.R, so they all follow when colors are added. Run it from the
-# repository root:
+# Recreates the logo, the favicons and the README color charts from the
+# palettes in R/canhrcolors.R. Run it from the repository root:
 #
 #     Rscript make_logo.R
 #
@@ -8,9 +7,14 @@
 
 source("R/canhrcolors.R")
 
-colors <- canhrcolors()
-labels <- tools::toTitleCase(names(canhr_palette))
-n <- length(colors)
+# The logo shows every color: the CANHR palette, then the CANHR CEAL palette
+# with warm ivory before charcoal, so the strip doesn't end in a near-white
+# bar. New CANHR CEAL colors need adding here.
+colors <- canhrcolors(c(
+  names(canhr_palette),
+  "deep teal", "tundra green", "warm berry", "warm ivory", "charcoal",
+  "muted gold"
+))
 
 # The strip: one vertical bar per color inside a rectangle with rounded
 # corners. Each bar runs slightly under the next one so no seams show.
@@ -74,16 +78,23 @@ save_png(home_icon, "pkgdown/favicon/apple-touch-icon.png", 180)
 save_png(home_icon, "pkgdown/favicon/web-app-manifest-192x192.png", 192)
 save_png(home_icon, "pkgdown/favicon/web-app-manifest-512x512.png", 512)
 
-# Labeled swatches shown with the README color table, six to a row
-rows <- ceiling(n / 6)
-png("man/figures/palette.png", width = 1200, height = 220 * rows, res = 150,
-    bg = "white")
-par(mar = rep(0.2, 4))
-plot.new()
-plot.window(xlim = c(0, 6), ylim = c(0, rows))
-x <- (seq_len(n) - 1) %% 6
-y <- rows - 1 - (seq_len(n) - 1) %/% 6
-rect(x + 0.06, y + 0.38, x + 0.94, y + 0.96, col = colors, border = "grey80")
-text(x + 0.5, y + 0.25, labels, font = 2, cex = 0.8, col = "#333333")
-text(x + 0.5, y + 0.1, colors, cex = 0.75, col = canhr_palette[["dark grey"]])
-invisible(dev.off())
+# Labeled swatches shown with the README color tables, six to a row
+swatches <- function(palette, file) {
+  colors <- unname(palette)
+  n <- length(colors)
+  rows <- ceiling(n / 6)
+  png(file, width = 1200, height = 220 * rows, res = 150, bg = "white")
+  par(mar = rep(0.2, 4))
+  plot.new()
+  plot.window(xlim = c(0, 6), ylim = c(0, rows))
+  x <- (seq_len(n) - 1) %% 6
+  y <- rows - 1 - (seq_len(n) - 1) %/% 6
+  rect(x + 0.06, y + 0.38, x + 0.94, y + 0.96, col = colors, border = "grey80")
+  text(x + 0.5, y + 0.25, tools::toTitleCase(names(palette)), font = 2,
+       cex = 0.8, col = "#333333")
+  text(x + 0.5, y + 0.1, colors, cex = 0.75, col = canhr_palette[["dark grey"]])
+  invisible(dev.off())
+}
+
+swatches(canhr_palette, "man/figures/palette-canhr.png")
+swatches(ceal_palette, "man/figures/palette-ceal.png")

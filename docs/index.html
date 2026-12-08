@@ -68,7 +68,15 @@ Center for Alaska Native Health Research · canhrcolors 1.1.0
 </p>
 </div>
 </div>
-<ol class="home-palette" aria-label="The CANHR colors">
+<section class="home-row"><h2>
+Colors
+</h2>
+<div class="home-body home-palettes">
+<div>
+<p class="label">
+CANHR palette
+</p>
+<ol class="home-palette" aria-label="The CANHR palette">
 <li style="background: #236192" title="Blue #236192">
 <span class="visually-hidden">Blue #236192</span>
 </li>
@@ -105,6 +113,13 @@ Center for Alaska Native Health Research · canhrcolors 1.1.0
 <li style="background: #C8C8C8" title="Light Grey #C8C8C8">
 <span class="visually-hidden">Light Grey #C8C8C8</span>
 </li>
+</ol>
+</div>
+<div>
+<p class="label">
+CANHR CEAL palette
+</p>
+<ol class="home-palette" aria-label="The CANHR CEAL palette">
 <li style="background: #165B63" title="Deep Teal #165B63">
 <span class="visually-hidden">Deep Teal #165B63</span>
 </li>
@@ -114,17 +129,19 @@ Center for Alaska Native Health Research · canhrcolors 1.1.0
 <li style="background: #A43D52" title="Warm Berry #A43D52">
 <span class="visually-hidden">Warm Berry #A43D52</span>
 </li>
-<li style="background: #F7F4EC" title="Warm Ivory #F7F4EC">
-<span class="visually-hidden">Warm Ivory #F7F4EC</span>
-</li>
 <li style="background: #263238" title="Charcoal #263238">
 <span class="visually-hidden">Charcoal #263238</span>
 </li>
 <li style="background: #D6AA51" title="Muted Gold #D6AA51">
 <span class="visually-hidden">Muted Gold #D6AA51</span>
 </li>
+<li style="background: #F7F4EC" title="Warm Ivory #F7F4EC">
+<span class="visually-hidden">Warm Ivory #F7F4EC</span>
+</li>
 </ol>
-<section class="home-row"><h2>
+</div>
+</div>
+</section><section class="home-row"><h2>
 Install
 </h2>
 <div class="home-body home-cols">
@@ -132,7 +149,7 @@ Install
 <p class="label">
 R
 </p>
-<pre><code><span><span class="co"># install.packages("devtools")</span></span>
+<pre class="wrap"><code><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"rdazadda/CANHR-color-schemes"</span><span class="op">)</span></span></code></pre>
 </div>
 <div>
@@ -164,6 +181,9 @@ R
 <span>    y <span class="op">=</span> <span class="st">"Highway miles per gallon"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Drive"</span></span>
 <span>  <span class="op">)</span></span></code></pre>
+<p class="label">
+For the CANHR CEAL colors, add <code>palette = “ceal”</code> to the scale.
+</p>
 </div>
 <div>
 <p><img src="articles/basicuse_files/figure-html/scatter-1.png" alt="Scatter plot of highway mileage against engine size, colored by drive type with scale_color_canhr() and styled with theme_canhr()"></p>
@@ -181,6 +201,9 @@ graph bar (mean) tempjan tempjuly, over(region) ///
     title("Average temperature by region") ///
     ytitle("Degrees Fahrenheit") ///
     legend(order(1 "January" 2 "July"))</code></pre>
+<p class="label">
+For the CANHR CEAL colors, use <code>set scheme ceal</code>.
+</p>
 <p class="label">
 Add <code>, permanently</code> to <code>set scheme</code> to make it your default.
 </p>
@@ -203,7 +226,7 @@ Get colors by name and use them in ggplot2 and base R graphics.
 <div>
 <a class="home-link" href="articles/stata.html">Stata Usage →</a>
 <p class="label">
-Set the canhr scheme and use the colors in Stata graphs.
+Set the canhr or ceal scheme and use the colors in Stata graphs.
 </p>
 </div>
 </div>

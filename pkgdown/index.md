@@ -6,7 +6,12 @@
 </div>
 </div>
 
-<ol class="home-palette" aria-label="The CANHR colors">
+<section class="home-row">
+<h2>Colors</h2>
+<div class="home-body home-palettes">
+<div>
+<p class="label">CANHR palette</p>
+<ol class="home-palette" aria-label="The CANHR palette">
 <li style="background: #236192" title="Blue #236192"><span class="visually-hidden">Blue #236192</span></li>
 <li style="background: #FFCD00" title="Gold #FFCD00"><span class="visually-hidden">Gold #FFCD00</span></li>
 <li style="background: #71984A" title="Green #71984A"><span class="visually-hidden">Green #71984A</span></li>
@@ -19,20 +24,28 @@
 <li style="background: #F6DFA4" title="Custard #F6DFA4"><span class="visually-hidden">Custard #F6DFA4</span></li>
 <li style="background: #C4CFDA" title="Light Blue #C4CFDA"><span class="visually-hidden">Light Blue #C4CFDA</span></li>
 <li style="background: #C8C8C8" title="Light Grey #C8C8C8"><span class="visually-hidden">Light Grey #C8C8C8</span></li>
+</ol>
+</div>
+<div>
+<p class="label">CANHR CEAL palette</p>
+<ol class="home-palette" aria-label="The CANHR CEAL palette">
 <li style="background: #165B63" title="Deep Teal #165B63"><span class="visually-hidden">Deep Teal #165B63</span></li>
 <li style="background: #526B46" title="Tundra Green #526B46"><span class="visually-hidden">Tundra Green #526B46</span></li>
 <li style="background: #A43D52" title="Warm Berry #A43D52"><span class="visually-hidden">Warm Berry #A43D52</span></li>
-<li style="background: #F7F4EC" title="Warm Ivory #F7F4EC"><span class="visually-hidden">Warm Ivory #F7F4EC</span></li>
 <li style="background: #263238" title="Charcoal #263238"><span class="visually-hidden">Charcoal #263238</span></li>
 <li style="background: #D6AA51" title="Muted Gold #D6AA51"><span class="visually-hidden">Muted Gold #D6AA51</span></li>
+<li style="background: #F7F4EC" title="Warm Ivory #F7F4EC"><span class="visually-hidden">Warm Ivory #F7F4EC</span></li>
 </ol>
+</div>
+</div>
+</section>
 
 <section class="home-row">
 <h2>Install</h2>
 <div class="home-body home-cols">
 <div>
 <p class="label">R</p>
-<pre><code># install.packages("devtools")
+<pre class="wrap"><code># install.packages("devtools")
 devtools::install_github("rdazadda/CANHR-color-schemes")</code></pre>
 </div>
 <div>
@@ -61,6 +74,7 @@ ggplot(mpg, aes(displ, hwy, color = drv)) +
     y = "Highway miles per gallon",
     color = "Drive"
   )</code></pre>
+<p class="label">For the CANHR CEAL colors, add <code>palette = "ceal"</code> to the scale.</p>
 </div>
 <div>
 <img src="articles/basicuse_files/figure-html/scatter-1.png" alt="Scatter plot of highway mileage against engine size, colored by drive type with scale_color_canhr() and styled with theme_canhr()">
@@ -76,6 +90,7 @@ graph bar (mean) tempjan tempjuly, over(region) ///
     title("Average temperature by region") ///
     ytitle("Degrees Fahrenheit") ///
     legend(order(1 "January" 2 "July"))</code></pre>
+<p class="label">For the CANHR CEAL colors, use <code>set scheme ceal</code>.</p>
 <p class="label">Add <code>, permanently</code> to <code>set scheme</code> to make it your default.</p>
 </div>
 <div>
@@ -94,7 +109,7 @@ graph bar (mean) tempjan tempjuly, over(region) ///
 </div>
 <div>
 <a class="home-link" href="articles/stata.html">Stata Usage →</a>
-<p class="label">Set the canhr scheme and use the colors in Stata graphs.</p>
+<p class="label">Set the canhr or ceal scheme and use the colors in Stata graphs.</p>
 </div>
 </div>
 </section>

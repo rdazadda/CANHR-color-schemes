@@ -72,13 +72,16 @@ graphics.</p>
 <div class="section level2">
 <h2 id="getting-colors">Getting colors<a class="anchor" aria-label="anchor" href="#getting-colors"></a>
 </h2>
-<p><code><a href="../reference/canhrcolors.html">canhrcolors()</a></code> returns the full palette as hex codes.
-Give it one or more color names to get just those colors.</p>
+<p><code><a href="../reference/canhrcolors.html">canhrcolors()</a></code> returns the CANHR palette as hex codes,
+and <code>canhrcolors(palette = "ceal")</code> returns the CANHR CEAL
+palette. Give it one or more color names, from either palette, to get
+just those colors.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/canhrcolors.html">canhrcolors</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "#236192" "#FFCD00" "#71984A" "#DF6A2E" "#87D1E6" "#F45197" "#111C4E"</span></span>
-<span><span class="co">#&gt;  [8] "#774D28" "#66665D" "#F6DFA4" "#C4CFDA" "#C8C8C8" "#165B63" "#526B46"</span></span>
-<span><span class="co">#&gt; [15] "#A43D52" "#F7F4EC" "#263238" "#D6AA51"</span></span>
+<span><span class="co">#&gt;  [8] "#774D28" "#66665D" "#F6DFA4" "#C4CFDA" "#C8C8C8"</span></span>
+<span><span class="fu"><a href="../reference/canhrcolors.html">canhrcolors</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"ceal"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "#165B63" "#526B46" "#A43D52" "#263238" "#D6AA51" "#F7F4EC"</span></span>
 <span><span class="fu"><a href="../reference/canhrcolors.html">canhrcolors</a></span><span class="op">(</span><span class="st">"blue"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "#236192"</span></span>
 <span><span class="fu"><a href="../reference/canhrcolors.html">canhrcolors</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"deep teal"</span>, <span class="st">"warm berry"</span><span class="op">)</span><span class="op">)</span></span>
@@ -89,8 +92,9 @@ Give it one or more color names to get just those colors.</p>
 </h2>
 <p><code><a href="../reference/scale_color_canhr.html">scale_color_canhr()</a></code> and <code><a href="../reference/scale_color_canhr.html">scale_fill_canhr()</a></code>
 color groups in palette order, and <code><a href="../reference/theme_canhr.html">theme_canhr()</a></code> styles the
-titles, text and grid lines. The examples use data that come with R and
-ggplot2.</p>
+titles, text and grid lines. The scales use the CANHR palette, or the
+CANHR CEAL palette with <code>palette = "ceal"</code>. The examples use
+data that come with R and ggplot2.</p>
 <div class="section level3">
 <h3 id="scatter-plot">Scatter plot<a class="anchor" aria-label="anchor" href="#scatter-plot"></a>
 </h3>
@@ -142,10 +146,27 @@ Petal length for the three species in the iris data.
 </div>
 </div>
 <div class="section level3">
+<h3 id="canhr-ceal-palette">CANHR CEAL palette<a class="anchor" aria-label="anchor" href="#canhr-ceal-palette"></a>
+</h3>
+<p>Give either scale <code>palette = "ceal"</code> for the CANHR CEAL
+colors.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">cut</span>, fill <span class="op">=</span> <span class="va">cut</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span>show.legend <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/scale_color_canhr.html">scale_fill_canhr</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"ceal"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/theme_canhr.html">theme_canhr</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Diamonds by cut"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Number of diamonds"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<img src="basicuse_files/figure-html/ceal-1.png" class="r-plt" alt="Number of diamonds of each cut in the diamonds data." width="1050"><p class="caption">
+Number of diamonds of each cut in the diamonds data.
+</p>
+</div>
+</div>
+<div class="section level3">
 <h3 id="one-color">One color<a class="anchor" aria-label="anchor" href="#one-color"></a>
 </h3>
 <p>Use a single color by name.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">faithful</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">waiting</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html" class="external-link">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">2</span>, fill <span class="op">=</span> <span class="fu"><a href="../reference/canhrcolors.html">canhrcolors</a></span><span class="op">(</span><span class="st">"blue"</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_canhr.html">theme_canhr</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -167,7 +188,7 @@ draws the extra groups in grey.</p>
 <h2 id="base-r-graphics">Base R graphics<a class="anchor" aria-label="anchor" href="#base-r-graphics"></a>
 </h2>
 <p>The colors work anywhere R accepts a color.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/canhrcolors.html">canhrcolors</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">Petal.Width</span> <span class="op">~</span> <span class="va">Petal.Length</span>, data <span class="op">=</span> <span class="va">iris</span>, col <span class="op">=</span> <span class="va">pal</span><span class="op">[</span><span class="va">Species</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">19</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"Petal length (cm)"</span>, ylab <span class="op">=</span> <span class="st">"Petal width (cm)"</span><span class="op">)</span></span>
@@ -181,6 +202,9 @@ Petal width against petal length in the iris data, drawn with base R.
 <div class="section level2">
 <h2 id="color-reference">Color reference<a class="anchor" aria-label="anchor" href="#color-reference"></a>
 </h2>
+<div class="section level3">
+<h3 id="canhr-palette">CANHR palette<a class="anchor" aria-label="anchor" href="#canhr-palette"></a>
+</h3>
 <table class="table">
 <thead><tr class="header">
 <th>Color</th>
@@ -248,6 +272,19 @@ Petal width against petal length in the iris data, drawn with base R.
 <td><code>canhrcolors("light grey")</code></td>
 <td><code>#C8C8C8</code></td>
 </tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="canhr-ceal-palette-1">CANHR CEAL palette<a class="anchor" aria-label="anchor" href="#canhr-ceal-palette-1"></a>
+</h3>
+<table class="table">
+<thead><tr class="header">
+<th>Color</th>
+<th>Code</th>
+<th>Hex</th>
+</tr></thead>
+<tbody>
 <tr class="odd">
 <td>Deep Teal</td>
 <td><code>canhrcolors("deep teal")</code></td>
@@ -264,22 +301,23 @@ Petal width against petal length in the iris data, drawn with base R.
 <td><code>#A43D52</code></td>
 </tr>
 <tr class="even">
-<td>Warm Ivory</td>
-<td><code>canhrcolors("warm ivory")</code></td>
-<td><code>#F7F4EC</code></td>
-</tr>
-<tr class="odd">
 <td>Charcoal</td>
 <td><code>canhrcolors("charcoal")</code></td>
 <td><code>#263238</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Muted Gold</td>
 <td><code>canhrcolors("muted gold")</code></td>
 <td><code>#D6AA51</code></td>
 </tr>
+<tr class="even">
+<td>Warm Ivory</td>
+<td><code>canhrcolors("warm ivory")</code></td>
+<td><code>#F7F4EC</code></td>
+</tr>
 </tbody>
 </table>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

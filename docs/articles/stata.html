@@ -64,38 +64,43 @@
 
     
     
-<p>Use the canhr scheme to give Stata graphs the CANHR colors.</p>
+<p>Use the canhr scheme for the CANHR colors and the ceal scheme for the
+CANHR CEAL colors.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the <code>canhr</code> scheme from GitHub:</p>
+<p>Install both schemes from GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>net install canhr, from(<span class="st">"https://raw.githubusercontent.com/rdazadda/CANHR-color-schemes/main/"</span>) <span class="kw">replace</span></span></code></pre></div>
 <p>Running the same command again updates an existing installation.</p>
-<p>To install by hand instead, copy <code>scheme-canhr.scheme</code>
-into the <code>s</code> folder of your PLUS directory. Type
-<code>sysdir</code> in Stata to see where that is; on Windows it is
-usually <code>C:\ado\plus\s\</code>.</p>
+<p>To install by hand instead, copy <code>scheme-canhr.scheme</code> and
+<code>scheme-ceal.scheme</code> into the <code>s</code> folder of your
+PLUS directory. Type <code>sysdir</code> in Stata to see where that is;
+on Windows it is usually <code>C:\ado\plus\s\</code>. The ceal scheme
+builds on the canhr scheme, so it needs both files.</p>
 </div>
 <div class="section level2">
-<h2 id="using-the-scheme">Using the scheme<a class="anchor" aria-label="anchor" href="#using-the-scheme"></a>
+<h2 id="using-the-schemes">Using the schemes<a class="anchor" aria-label="anchor" href="#using-the-schemes"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="kw">set</span> <span class="dv">scheme</span> canhr</span></code></pre></div>
-<p>To make it the default for all future sessions:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="kw">set</span> <span class="dv">scheme</span> canhr, <span class="kw">permanently</span></span></code></pre></div>
+<p>or, for the CANHR CEAL colors:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="kw">set</span> <span class="dv">scheme</span> ceal</span></code></pre></div>
+<p>To make a scheme the default for all future sessions, add
+<code>permanently</code>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="kw">set</span> <span class="dv">scheme</span> canhr, <span class="kw">permanently</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h2>
-<p>The examples use datasets that come with Stata. The graphs were made
-with <a href="https://github.com/rdazadda/CANHR-color-schemes/blob/main/make_stata_graphs.do" class="external-link"><code>make_stata_graphs.do</code></a>.</p>
+<p>The examples use datasets that come with Stata and the canhr scheme,
+except the last, which uses ceal. The graphs were made with <a href="https://github.com/rdazadda/CANHR-color-schemes/blob/main/make_stata_graphs.do" class="external-link"><code>make_stata_graphs.do</code></a>.</p>
 <div class="section level3">
 <h3 id="scatter-plot">Scatter plot<a class="anchor" aria-label="anchor" href="#scatter-plot"></a>
 </h3>
-<div class="sourceCode" id="cb4"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="kw">twoway</span> (<span class="kw">scatter</span> mpg <span class="kw">weight</span> <span class="kw">if</span> foreign == 0) <span class="co">///</span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>       (<span class="kw">scatter</span> mpg <span class="kw">weight</span> <span class="kw">if</span> foreign == 1), <span class="co">///</span></span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"Mileage by weight"</span>) <span class="co">///</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>    <span class="bn">legend</span>(<span class="kw">order</span>(1 <span class="st">"Domestic"</span> 2 <span class="st">"Foreign"</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="kw">twoway</span> (<span class="kw">scatter</span> mpg <span class="kw">weight</span> <span class="kw">if</span> foreign == 0) <span class="co">///</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>       (<span class="kw">scatter</span> mpg <span class="kw">weight</span> <span class="kw">if</span> foreign == 1), <span class="co">///</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"Mileage by weight"</span>) <span class="co">///</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    <span class="bn">legend</span>(<span class="kw">order</span>(1 <span class="st">"Domestic"</span> 2 <span class="st">"Foreign"</span>))</span></code></pre></div>
 <div class="float">
 <img src="figures/scatter.png" alt="Mileage by weight for domestic and foreign cars in the auto data."><div class="figcaption">Mileage by weight for domestic and foreign cars
 in the auto data.</div>
@@ -104,11 +109,11 @@ in the auto data.</div>
 <div class="section level3">
 <h3 id="bar-chart">Bar chart<a class="anchor" aria-label="anchor" href="#bar-chart"></a>
 </h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="kw">sysuse</span> citytemp, <span class="kw">clear</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="kw">graph</span> <span class="bn">bar</span> (<span class="kw">mean</span>) tempjan tempjuly, <span class="bn">over</span>(region) <span class="co">///</span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"Average temperature by region"</span>) <span class="co">///</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    <span class="bn">ytitle</span>(<span class="st">"Degrees Fahrenheit"</span>) <span class="co">///</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    <span class="bn">legend</span>(<span class="kw">order</span>(1 <span class="st">"January"</span> 2 <span class="st">"July"</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="kw">sysuse</span> citytemp, <span class="kw">clear</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="kw">graph</span> <span class="bn">bar</span> (<span class="kw">mean</span>) tempjan tempjuly, <span class="bn">over</span>(region) <span class="co">///</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"Average temperature by region"</span>) <span class="co">///</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>    <span class="bn">ytitle</span>(<span class="st">"Degrees Fahrenheit"</span>) <span class="co">///</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="bn">legend</span>(<span class="kw">order</span>(1 <span class="st">"January"</span> 2 <span class="st">"July"</span>))</span></code></pre></div>
 <div class="float">
 <img src="figures/bar.png" alt="Average January and July temperatures by region in the citytemp data."><div class="figcaption">Average January and July temperatures by region
 in the citytemp data.</div>
@@ -118,9 +123,9 @@ in the citytemp data.</div>
 <h3 id="box-plot">Box plot<a class="anchor" aria-label="anchor" href="#box-plot"></a>
 </h3>
 <p><code>asyvars</code> gives each group its own color.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="kw">graph</span> box mpg, <span class="bn">over</span>(foreign) asyvars <span class="co">///</span></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"Mileage by origin"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="kw">graph</span> box mpg, <span class="bn">over</span>(foreign) asyvars <span class="co">///</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"Mileage by origin"</span>)</span></code></pre></div>
 <div class="float">
 <img src="figures/boxplot.png" alt="Mileage of domestic and foreign cars in the auto data."><div class="figcaption">Mileage of domestic and foreign cars in the auto
 data.</div>
@@ -129,22 +134,37 @@ data.</div>
 <div class="section level3">
 <h3 id="line-graph">Line graph<a class="anchor" aria-label="anchor" href="#line-graph"></a>
 </h3>
-<div class="sourceCode" id="cb7"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="kw">sysuse</span> uslifeexp, <span class="kw">clear</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="kw">twoway</span> <span class="kw">line</span> le_male le_female <span class="fu">year</span>, <span class="co">///</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"U.S. life expectancy"</span>) <span class="co">///</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    <span class="bn">ytitle</span>(<span class="st">"Years"</span>) <span class="co">///</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="bn">legend</span>(<span class="kw">order</span>(1 <span class="st">"Men"</span> 2 <span class="st">"Women"</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="kw">sysuse</span> uslifeexp, <span class="kw">clear</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="kw">twoway</span> <span class="kw">line</span> le_male le_female <span class="fu">year</span>, <span class="co">///</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"U.S. life expectancy"</span>) <span class="co">///</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>    <span class="bn">ytitle</span>(<span class="st">"Years"</span>) <span class="co">///</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>    <span class="bn">legend</span>(<span class="kw">order</span>(1 <span class="st">"Men"</span> 2 <span class="st">"Women"</span>))</span></code></pre></div>
 <div class="float">
 <img src="figures/line.png" alt="Life expectancy of men and women in the uslifeexp data."><div class="figcaption">Life expectancy of men and women in the
 uslifeexp data.</div>
+</div>
+</div>
+<div class="section level3">
+<h3 id="bar-chart-with-the-ceal-scheme">Bar chart with the ceal scheme<a class="anchor" aria-label="anchor" href="#bar-chart-with-the-ceal-scheme"></a>
+</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="kw">set</span> <span class="dv">scheme</span> ceal</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="kw">sysuse</span> citytemp, <span class="kw">clear</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="kw">graph</span> <span class="bn">bar</span> (<span class="kw">mean</span>) tempjan, <span class="bn">over</span>(region) asyvars <span class="co">///</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>    <span class="bn">title</span>(<span class="st">"January temperature by region"</span>) <span class="co">///</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>    <span class="bn">ytitle</span>(<span class="st">"Degrees Fahrenheit"</span>)</span></code></pre></div>
+<div class="float">
+<img src="figures/bar-ceal.png" alt="Average January temperature by region in the citytemp data, drawn with the ceal scheme."><div class="figcaption">Average January temperature by region in the
+citytemp data, drawn with the ceal scheme.</div>
 </div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="scheme-colors">Scheme colors<a class="anchor" aria-label="anchor" href="#scheme-colors"></a>
 </h2>
-<p>The scheme gives the first fifteen colors to graph series 1 to 15, in
-this order.</p>
+<p>Each scheme gives its colors to graph series in this order.</p>
+<div class="section level3">
+<h3 id="canhr">canhr<a class="anchor" aria-label="anchor" href="#canhr"></a>
+</h3>
 <table class="table">
 <thead><tr class="header">
 <th>#</th>
@@ -225,49 +245,62 @@ this order.</p>
 <td>200 200 200</td>
 <td><code>#C8C8C8</code></td>
 </tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="ceal">ceal<a class="anchor" aria-label="anchor" href="#ceal"></a>
+</h3>
+<table class="table">
+<thead><tr class="header">
+<th>#</th>
+<th>Color</th>
+<th>RGB</th>
+<th>Hex</th>
+</tr></thead>
+<tbody>
 <tr class="odd">
-<td>13</td>
+<td>1</td>
 <td>Deep Teal</td>
 <td>22 91 99</td>
 <td><code>#165B63</code></td>
 </tr>
 <tr class="even">
-<td>14</td>
+<td>2</td>
 <td>Tundra Green</td>
 <td>82 107 70</td>
 <td><code>#526B46</code></td>
 </tr>
 <tr class="odd">
-<td>15</td>
+<td>3</td>
 <td>Warm Berry</td>
 <td>164 61 82</td>
 <td><code>#A43D52</code></td>
 </tr>
 <tr class="even">
-<td>16</td>
-<td>Warm Ivory</td>
-<td>247 244 236</td>
-<td><code>#F7F4EC</code></td>
-</tr>
-<tr class="odd">
-<td>17</td>
+<td>4</td>
 <td>Charcoal</td>
 <td>38 50 56</td>
 <td><code>#263238</code></td>
 </tr>
-<tr class="even">
-<td>18</td>
+<tr class="odd">
+<td>5</td>
 <td>Muted Gold</td>
 <td>214 170 81</td>
 <td><code>#D6AA51</code></td>
 </tr>
+<tr class="even">
+<td>6</td>
+<td>Warm Ivory</td>
+<td>247 244 236</td>
+<td><code>#F7F4EC</code></td>
+</tr>
 </tbody>
 </table>
-<p>Stata has fifteen series styles, so colors after the fifteenth are
-not given to series automatically. To use any CANHR color for a single
-element, give its RGB value, for example
-<code>mcolor("35 97 146")</code> for blue markers or
+<p>To use one of these colors for a single element, give its RGB value,
+for example <code>mcolor("35 97 146")</code> for blue markers or
 <code>color("214 170 81")</code> for muted gold.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

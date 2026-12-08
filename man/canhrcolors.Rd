@@ -4,32 +4,36 @@
 \alias{canhrcolors}
 \title{CANHR colors}
 \usage{
-canhrcolors(x = "all")
+canhrcolors(x = "all", palette = "canhr")
 }
 \arguments{
-\item{x}{A character vector of color names, or \code{"all"} (the default) for
-the full palette. The names are \code{"blue"}, \code{"gold"}, \code{"green"},
-\code{"orange"}, \code{"cyan"}, \code{"magenta"}, \code{"dark blue"}, \code{"brown"},
-\code{"dark grey"}, \code{"custard"}, \code{"light blue"}, \code{"light grey"},
-\code{"deep teal"}, \code{"tundra green"}, \code{"warm berry"}, \code{"warm ivory"},
-\code{"charcoal"} and \code{"muted gold"}. Case is ignored, and \code{"gray"} can be
-used for \code{"grey"}.}
+\item{x}{A character vector of color names from either palette, or \code{"all"}
+(the default) for every color in \code{palette}. Case is ignored, and \code{"gray"}
+can be used for \code{"grey"}.}
+
+\item{palette}{The palette that \code{"all"} returns: \code{"canhr"} (the default)
+for the CANHR palette or \code{"ceal"} for the CANHR CEAL palette.}
 }
 \value{
 An unnamed character vector of hex color codes.
 }
 \description{
 Get hex codes for the brand colors of the Center for Alaska Native Health
-Research (CANHR).
+Research (CANHR), from the CANHR palette or the CANHR CEAL palette.
 }
 \details{
-The full palette is returned in the order used by \code{\link[=scale_color_canhr]{scale_color_canhr()}}
-and \code{\link[=scale_fill_canhr]{scale_fill_canhr()}}.
+The CANHR palette has \code{"blue"}, \code{"gold"}, \code{"green"}, \code{"orange"}, \code{"cyan"},
+\code{"magenta"}, \code{"dark blue"}, \code{"brown"}, \code{"dark grey"}, \code{"custard"},
+\code{"light blue"} and \code{"light grey"}. The CANHR CEAL palette has
+\code{"deep teal"}, \code{"tundra green"}, \code{"warm berry"}, \code{"charcoal"},
+\code{"muted gold"} and \code{"warm ivory"}. Each palette is returned in the order
+used by \code{\link[=scale_color_canhr]{scale_color_canhr()}} and \code{\link[=scale_fill_canhr]{scale_fill_canhr()}}.
 }
 \examples{
 canhrcolors()
+canhrcolors(palette = "ceal")
 canhrcolors("blue")
-canhrcolors(c("deep teal", "warm berry"))
+canhrcolors(c("blue", "deep teal"))
 
 barplot(1:6, col = canhrcolors()[1:6], border = NA)
 hist(faithful$waiting, col = canhrcolors("blue"), border = "white")
